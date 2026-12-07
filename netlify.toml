@@ -1,0 +1,22 @@
+# Netlify: static React build. /api is proxied to the Render backend, so the
+# browser sees one origin (no CORS) and the frontend code needs no changes.
+[build]
+  base = "web"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# If Render gives your service a different URL, change it here.
+[[redirects]]
+  from = "/api/*"
+  to = "https://traceguard-api.onrender.com/api/:splat"
+  status = 200
+  force = true
+
+# Client-side routing: serve index.html for /d/..., /upload, etc.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

@@ -1,0 +1,12 @@
+# Render Blueprint: the FastAPI backend.
+services:
+  - type: web
+    name: traceguard-api
+    runtime: python
+    plan: free
+    buildCommand: pip install .
+    startCommand: uvicorn traceguard.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
